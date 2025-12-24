@@ -2,6 +2,8 @@
 
 Master's Thesis: **"Lightweight and Interpretable: An Attention-Guided Deep Learning Framework for Melanoma Detection"**
 
+**Guided by: Dr. Mahesh T, Head of Department CSE**
+
 ## 🎯 Key Results
 
 | Model | Parameters | CPU (ms) | GPU (ms) | Accuracy |
