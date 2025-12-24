@@ -1,0 +1,805 @@
+
+(base) C:\Users\Ayush>conda activate melanoma-detection-1
+
+(melanoma-detection-1) C:\Users\Ayush>d:
+
+(melanoma-detection-1) D:\>cd Study
+
+(melanoma-detection-1) D:\Study>cd Personal_project
+
+(melanoma-detection-1) D:\Study\Personal_project>cd Final-year-research
+
+(melanoma-detection-1) D:\Study\Personal_project\Final-year-research>python train_advanced.py
+
+📱 Device: cuda
+   GPU: NVIDIA GeForce RTX 4070
+
+📁 Loading HAM10000 dataset...
+Traceback (most recent call last):
+  File "D:\Study\Personal_project\Final-year-research\train_advanced.py", line 507, in <module>
+    main()
+  File "D:\Study\Personal_project\Final-year-research\train_advanced.py", line 457, in main
+    train_loader, val_loader, test_loader = get_data_splits(
+  File "D:\Study\Personal_project\Final-year-research\src\dataset.py", line 109, in get_data_splits
+    metadata = pd.read_csv(csv_path)
+  File "C:\Users\Ayush\anaconda3\envs\melanoma-detection-1\lib\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\Ayush\anaconda3\envs\melanoma-detection-1\lib\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\Ayush\anaconda3\envs\melanoma-detection-1\lib\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "C:\Users\Ayush\anaconda3\envs\melanoma-detection-1\lib\site-packages\pandas\io\parsers\readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+  File "C:\Users\Ayush\anaconda3\envs\melanoma-detection-1\lib\site-packages\pandas\io\common.py", line 873, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: 'data/HAM10000_metadata.csv'
+
+(melanoma-detection-1) D:\Study\Personal_project\Final-year-research>python train_advanced.py
+
+📱 Device: cuda
+   GPU: NVIDIA GeForce RTX 4070
+
+📁 Loading HAM10000 dataset...
+📊 Split: Train=7009, Val=1503, Test=1503
+
+🏗️  Creating AttentionMobileNet model...
+✅ Loaded MobileNetV3-Small with ImageNet pretrained weights
+✅ CBAM module injected (channels=576, reduction=16)
+✅ Custom classifier head created (576 -> 256 -> 128 -> 7)
+✅ Frozen 6/13 backbone layers (50%)
+✅ Model moved to cuda
+
+📊 Model Parameters:
+   Total:     1,150,859
+   Trainable: 1,069,371 (92.9%)
+   Frozen:    81,488
+
+📉 Using Focal Loss (alpha=1.0, gamma=2.0)
+
+================================================================================
+🚀 ADVANCED TRAINING WITH FOCAL LOSS + TTA
+================================================================================
+   Device: cuda
+   Epochs: 30
+   Train batches: 219
+   Val batches: 47
+   Loss: FocalLoss(alpha=1.0, gamma=2.0, reduction='mean')
+   TTA: Enabled
+   Early Stopping: patience=10
+   Save path: models\best_model_focal.pth
+--------------------------------------------------------------------------------
+Epoch 1/30 [Train]: 100%|█████████████| 219/219 [01:01<00:00,  3.57it/s, loss=1.2125, acc=34.25%, lr=1.00e-03]
+Epoch 1/30 [Val]  : 100%|████████████████████| 47/47 [00:19<00:00,  2.38it/s, loss=0.9021, acc=59.81%, tta=ON]
+
+📊 Epoch 1/30 Summary:
+   Train Loss: 2.5661 | Train Acc: 34.25%
+   Val Loss:   0.7762 | Val Acc (no TTA): 59.61%
+   Val Acc (TTA): 59.81% (+0.20%)
+   LR: 1.00e-03 | Time: 81.1s
+   ✅ Best model saved! (Val Acc: 59.81%)
+--------------------------------------------------------------------------------
+Epoch 2/30 [Train]: 100%|█████████████| 219/219 [00:56<00:00,  3.85it/s, loss=0.6411, acc=50.40%, lr=9.97e-04]
+Epoch 2/30 [Val]  : 100%|████████████████████| 47/47 [00:16<00:00,  2.87it/s, loss=0.6870, acc=57.15%, tta=ON]
+
+📊 Epoch 2/30 Summary:
+   Train Loss: 0.9597 | Train Acc: 50.40%
+   Val Loss:   0.8668 | Val Acc (no TTA): 57.15%
+   Val Acc (TTA): 57.15% (+0.00%)
+   LR: 9.97e-04 | Time: 73.3s
+--------------------------------------------------------------------------------
+Epoch 3/30 [Train]: 100%|█████████████| 219/219 [00:54<00:00,  3.98it/s, loss=0.2988, acc=62.06%, lr=9.89e-04]
+Epoch 3/30 [Val]  : 100%|████████████████████| 47/47 [00:16<00:00,  2.85it/s, loss=0.7603, acc=64.07%, tta=ON]
+
+📊 Epoch 3/30 Summary:
+   Train Loss: 0.6558 | Train Acc: 62.06%
+   Val Loss:   0.4969 | Val Acc (no TTA): 63.01%
+   Val Acc (TTA): 64.07% (+1.06%)
+   LR: 9.89e-04 | Time: 71.5s
+   ✅ Best model saved! (Val Acc: 64.07%)
+--------------------------------------------------------------------------------
+Epoch 4/30 [Train]: 100%|█████████████| 219/219 [00:54<00:00,  4.00it/s, loss=0.6095, acc=66.24%, lr=9.76e-04]
+Epoch 4/30 [Val]  : 100%|████████████████████| 47/47 [00:16<00:00,  2.92it/s, loss=0.4313, acc=62.48%, tta=ON]
+
+📊 Epoch 4/30 Summary:
+   Train Loss: 0.5420 | Train Acc: 66.24%
+   Val Loss:   0.5712 | Val Acc (no TTA): 61.74%
+   Val Acc (TTA): 62.48% (+0.73%)
+   LR: 9.76e-04 | Time: 70.8s
+--------------------------------------------------------------------------------
+Epoch 5/30 [Train]: 100%|█████████████| 219/219 [00:53<00:00,  4.06it/s, loss=0.5037, acc=69.62%, lr=9.57e-04]
+Epoch 5/30 [Val]  : 100%|████████████████████| 47/47 [00:16<00:00,  2.89it/s, loss=0.4157, acc=68.73%, tta=ON]
+
+📊 Epoch 5/30 Summary:
+   Train Loss: 0.4821 | Train Acc: 69.62%
+   Val Loss:   0.4756 | Val Acc (no TTA): 67.33%
+   Val Acc (TTA): 68.73% (+1.40%)
+   LR: 9.57e-04 | Time: 70.2s
+   ✅ Best model saved! (Val Acc: 68.73%)
+--------------------------------------------------------------------------------
+Epoch 6/30 [Train]: 100%|█████████████| 219/219 [00:54<00:00,  4.02it/s, loss=0.3598, acc=72.33%, lr=9.33e-04]
+Epoch 6/30 [Val]  : 100%|████████████████████| 47/47 [00:16<00:00,  2.80it/s, loss=1.3023, acc=64.07%, tta=ON]
+
+📊 Epoch 6/30 Summary:
+   Train Loss: 0.4533 | Train Acc: 72.33%
+   Val Loss:   0.5211 | Val Acc (no TTA): 64.20%
+   Val Acc (TTA): 64.07% (+-0.13%)
+   LR: 9.33e-04 | Time: 71.3s
+--------------------------------------------------------------------------------
+Epoch 7/30 [Train]: 100%|█████████████| 219/219 [00:53<00:00,  4.07it/s, loss=0.5621, acc=72.83%, lr=9.05e-04]
+Epoch 7/30 [Val]  : 100%|████████████████████| 47/47 [00:16<00:00,  2.90it/s, loss=0.2859, acc=74.98%, tta=ON]
+
+📊 Epoch 7/30 Summary:
+   Train Loss: 0.3924 | Train Acc: 72.83%
+   Val Loss:   0.3276 | Val Acc (no TTA): 74.58%
+   Val Acc (TTA): 74.98% (+0.40%)
+   LR: 9.05e-04 | Time: 70.0s
+   ✅ Best model saved! (Val Acc: 74.98%)
+--------------------------------------------------------------------------------
+Epoch 8/30 [Train]: 100%|█████████████| 219/219 [00:53<00:00,  4.10it/s, loss=0.1923, acc=76.23%, lr=8.72e-04]
+Epoch 8/30 [Val]  : 100%|████████████████████| 47/47 [00:16<00:00,  2.87it/s, loss=0.3455, acc=69.13%, tta=ON]
+
+📊 Epoch 8/30 Summary:
+   Train Loss: 0.3462 | Train Acc: 76.23%
+   Val Loss:   0.3838 | Val Acc (no TTA): 68.93%
+   Val Acc (TTA): 69.13% (+0.20%)
+   LR: 8.72e-04 | Time: 69.7s
+--------------------------------------------------------------------------------
+Epoch 9/30 [Train]: 100%|█████████████| 219/219 [00:53<00:00,  4.11it/s, loss=0.3308, acc=76.63%, lr=8.35e-04]
+Epoch 9/30 [Val]  : 100%|████████████████████| 47/47 [00:16<00:00,  2.80it/s, loss=0.4136, acc=74.45%, tta=ON]
+
+📊 Epoch 9/30 Summary:
+   Train Loss: 0.3537 | Train Acc: 76.63%
+   Val Loss:   0.3752 | Val Acc (no TTA): 73.32%
+   Val Acc (TTA): 74.45% (+1.13%)
+   LR: 8.35e-04 | Time: 70.1s
+--------------------------------------------------------------------------------
+Epoch 10/30 [Train]: 100%|████████████| 219/219 [00:53<00:00,  4.10it/s, loss=0.1241, acc=78.42%, lr=7.94e-04]
+Epoch 10/30 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.66it/s, loss=0.4007, acc=76.05%, tta=ON]
+
+📊 Epoch 10/30 Summary:
+   Train Loss: 0.2933 | Train Acc: 78.42%
+   Val Loss:   0.3075 | Val Acc (no TTA): 75.18%
+   Val Acc (TTA): 76.05% (+0.86%)
+   LR: 7.94e-04 | Time: 71.1s
+   ✅ Best model saved! (Val Acc: 76.05%)
+--------------------------------------------------------------------------------
+Epoch 11/30 [Train]: 100%|████████████| 219/219 [01:05<00:00,  3.34it/s, loss=0.3901, acc=79.88%, lr=7.50e-04]
+Epoch 11/30 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.64it/s, loss=0.5499, acc=68.73%, tta=ON]
+
+📊 Epoch 11/30 Summary:
+   Train Loss: 0.2701 | Train Acc: 79.88%
+   Val Loss:   0.4106 | Val Acc (no TTA): 67.73%
+   Val Acc (TTA): 68.73% (+1.00%)
+   LR: 7.50e-04 | Time: 83.4s
+--------------------------------------------------------------------------------
+Epoch 12/30 [Train]: 100%|████████████| 219/219 [00:52<00:00,  4.16it/s, loss=0.3127, acc=80.99%, lr=7.04e-04]
+Epoch 12/30 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.88it/s, loss=0.9760, acc=82.24%, tta=ON]
+
+📊 Epoch 12/30 Summary:
+   Train Loss: 0.2483 | Train Acc: 80.99%
+   Val Loss:   0.2606 | Val Acc (no TTA): 81.10%
+   Val Acc (TTA): 82.24% (+1.13%)
+   LR: 7.04e-04 | Time: 69.0s
+   ✅ Best model saved! (Val Acc: 82.24%)
+--------------------------------------------------------------------------------
+Epoch 13/30 [Train]: 100%|████████████| 219/219 [00:52<00:00,  4.17it/s, loss=0.2644, acc=81.28%, lr=6.55e-04]
+Epoch 13/30 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.81it/s, loss=0.3634, acc=76.85%, tta=ON]
+
+📊 Epoch 13/30 Summary:
+   Train Loss: 0.2513 | Train Acc: 81.28%
+   Val Loss:   0.2980 | Val Acc (no TTA): 76.51%
+   Val Acc (TTA): 76.85% (+0.33%)
+   LR: 6.55e-04 | Time: 69.2s
+--------------------------------------------------------------------------------
+Epoch 14/30 [Train]: 100%|████████████| 219/219 [00:53<00:00,  4.10it/s, loss=0.1298, acc=83.35%, lr=6.04e-04]
+Epoch 14/30 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.88it/s, loss=0.9889, acc=74.12%, tta=ON]
+
+📊 Epoch 14/30 Summary:
+   Train Loss: 0.2132 | Train Acc: 83.35%
+   Val Loss:   0.3749 | Val Acc (no TTA): 73.39%
+   Val Acc (TTA): 74.12% (+0.73%)
+   LR: 6.04e-04 | Time: 69.8s
+--------------------------------------------------------------------------------
+Epoch 15/30 [Train]: 100%|████████████| 219/219 [00:53<00:00,  4.08it/s, loss=0.1982, acc=84.62%, lr=5.53e-04]
+Epoch 15/30 [Val]  : 100%|███████████████████| 47/47 [00:15<00:00,  2.97it/s, loss=1.2648, acc=78.58%, tta=ON]
+
+📊 Epoch 15/30 Summary:
+   Train Loss: 0.1959 | Train Acc: 84.62%
+   Val Loss:   0.2825 | Val Acc (no TTA): 78.11%
+   Val Acc (TTA): 78.58% (+0.47%)
+   LR: 5.53e-04 | Time: 69.5s
+--------------------------------------------------------------------------------
+Epoch 16/30 [Train]: 100%|████████████| 219/219 [00:58<00:00,  3.72it/s, loss=0.2347, acc=84.43%, lr=5.01e-04]
+Epoch 16/30 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.63it/s, loss=1.4386, acc=77.05%, tta=ON]
+
+📊 Epoch 16/30 Summary:
+   Train Loss: 0.1826 | Train Acc: 84.43%
+   Val Loss:   0.2876 | Val Acc (no TTA): 75.32%
+   Val Acc (TTA): 77.05% (+1.73%)
+   LR: 5.01e-04 | Time: 76.8s
+--------------------------------------------------------------------------------
+Epoch 17/30 [Train]: 100%|████████████| 219/219 [00:58<00:00,  3.77it/s, loss=0.0590, acc=85.37%, lr=4.48e-04]
+Epoch 17/30 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.74it/s, loss=0.7075, acc=75.45%, tta=ON]
+
+📊 Epoch 17/30 Summary:
+   Train Loss: 0.1953 | Train Acc: 85.37%
+   Val Loss:   0.2829 | Val Acc (no TTA): 75.38%
+   Val Acc (TTA): 75.45% (+0.07%)
+   LR: 4.48e-04 | Time: 75.2s
+--------------------------------------------------------------------------------
+Epoch 18/30 [Train]: 100%|████████████| 219/219 [00:59<00:00,  3.70it/s, loss=0.1181, acc=86.22%, lr=3.97e-04]
+Epoch 18/30 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.70it/s, loss=1.1389, acc=77.11%, tta=ON]
+
+📊 Epoch 18/30 Summary:
+   Train Loss: 0.1741 | Train Acc: 86.22%
+   Val Loss:   0.2930 | Val Acc (no TTA): 75.38%
+   Val Acc (TTA): 77.11% (+1.73%)
+   LR: 3.97e-04 | Time: 76.6s
+--------------------------------------------------------------------------------
+Epoch 19/30 [Train]: 100%|████████████| 219/219 [00:57<00:00,  3.78it/s, loss=0.2001, acc=87.74%, lr=3.46e-04]
+Epoch 19/30 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.93it/s, loss=0.9158, acc=77.84%, tta=ON]
+
+📊 Epoch 19/30 Summary:
+   Train Loss: 0.1584 | Train Acc: 87.74%
+   Val Loss:   0.2718 | Val Acc (no TTA): 76.78%
+   Val Acc (TTA): 77.84% (+1.06%)
+   LR: 3.46e-04 | Time: 74.0s
+--------------------------------------------------------------------------------
+Epoch 20/30 [Train]: 100%|████████████| 219/219 [00:53<00:00,  4.11it/s, loss=0.0513, acc=87.40%, lr=2.97e-04]
+Epoch 20/30 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.83it/s, loss=1.3857, acc=78.44%, tta=ON]
+
+📊 Epoch 20/30 Summary:
+   Train Loss: 0.1386 | Train Acc: 87.40%
+   Val Loss:   0.2779 | Val Acc (no TTA): 77.25%
+   Val Acc (TTA): 78.44% (+1.20%)
+   LR: 2.97e-04 | Time: 69.8s
+--------------------------------------------------------------------------------
+Epoch 21/30 [Train]: 100%|████████████| 219/219 [00:53<00:00,  4.07it/s, loss=0.1368, acc=87.11%, lr=2.51e-04]
+Epoch 21/30 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.87it/s, loss=1.3291, acc=76.51%, tta=ON]
+
+📊 Epoch 21/30 Summary:
+   Train Loss: 0.1431 | Train Acc: 87.11%
+   Val Loss:   0.2804 | Val Acc (no TTA): 75.58%
+   Val Acc (TTA): 76.51% (+0.93%)
+   LR: 2.51e-04 | Time: 70.1s
+--------------------------------------------------------------------------------
+Epoch 22/30 [Train]: 100%|████████████| 219/219 [00:53<00:00,  4.08it/s, loss=0.0891, acc=88.63%, lr=2.07e-04]
+Epoch 22/30 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.94it/s, loss=1.1911, acc=78.84%, tta=ON]
+
+📊 Epoch 22/30 Summary:
+   Train Loss: 0.1208 | Train Acc: 88.63%
+   Val Loss:   0.2679 | Val Acc (no TTA): 78.18%
+   Val Acc (TTA): 78.84% (+0.67%)
+   LR: 2.07e-04 | Time: 69.7s
+
+⚠️  Early stopping triggered at epoch 22
+
+================================================================================
+✅ TRAINING COMPLETE!
+================================================================================
+   Best Val Accuracy: 82.24%
+   Model saved: models\best_model_focal.pth
+📊 Training curves saved to outputs/training_curves_focal.png
+
+✅ Advanced training complete!
+
+(melanoma-detection-1) D:\Study\Personal_project\Final-year-research>python check_results.py
+============================================================
+📊 TRAINING RESULTS - Focal Loss + TTA
+============================================================
+  Best Epoch: 12
+  Val Accuracy (TTA): 82.24%
+  Val Accuracy (no TTA): 81.10%
+  Val Loss: 0.2606
+
+📈 Training History:
+  Final Train Acc: 80.99%
+  Final Val Acc (TTA): 82.24%
+  Max Val Acc (TTA): 82.24%
+  Epochs trained: 12
+
+(melanoma-detection-1) D:\Study\Personal_project\Final-year-research>python train_advanced.py --epochs 50 --gamma 2.5 --freeze 0.3 --lr 3e-4 --patience 15
+
+📱 Device: cuda
+   GPU: NVIDIA GeForce RTX 4070
+
+📁 Loading HAM10000 dataset...
+📊 Split: Train=7009, Val=1503, Test=1503
+
+🏗️  Creating AttentionMobileNet model...
+✅ Loaded MobileNetV3-Small with ImageNet pretrained weights
+✅ CBAM module injected (channels=576, reduction=16)
+✅ Custom classifier head created (576 -> 256 -> 128 -> 7)
+✅ Frozen 3/13 backbone layers (30%)
+✅ Model moved to cuda
+
+📊 Model Parameters:
+   Total:     1,150,859
+   Trainable: 1,145,787 (99.6%)
+   Frozen:    5,072
+
+📉 Using Focal Loss (alpha=1.0, gamma=2.5)
+
+================================================================================
+🚀 ADVANCED TRAINING WITH FOCAL LOSS + TTA
+================================================================================
+   Device: cuda
+   Epochs: 50
+   Train batches: 219
+   Val batches: 47
+   Loss: FocalLoss(alpha=1.0, gamma=2.5, reduction='mean')
+   TTA: Enabled
+   Early Stopping: patience=15
+   Save path: models\best_model_focal.pth
+--------------------------------------------------------------------------------
+Epoch 1/50 [Train]: 100%|█████████████| 219/219 [00:57<00:00,  3.83it/s, loss=1.3883, acc=34.18%, lr=3.00e-04]
+Epoch 1/50 [Val]  : 100%|████████████████████| 47/47 [00:17<00:00,  2.62it/s, loss=0.7929, acc=47.17%, tta=ON]
+
+📊 Epoch 1/50 Summary:
+   Train Loss: 3.0117 | Train Acc: 34.18%
+   Val Loss:   0.9733 | Val Acc (no TTA): 46.64%
+   Val Acc (TTA): 47.17% (+0.53%)
+   LR: 3.00e-04 | Time: 75.2s
+   ✅ Best model saved! (Val Acc: 47.17%)
+--------------------------------------------------------------------------------
+Epoch 2/50 [Train]: 100%|█████████████| 219/219 [00:55<00:00,  3.93it/s, loss=0.7235, acc=48.47%, lr=3.00e-04]
+Epoch 2/50 [Val]  : 100%|████████████████████| 47/47 [00:16<00:00,  2.83it/s, loss=0.6397, acc=64.01%, tta=ON]
+
+📊 Epoch 2/50 Summary:
+   Train Loss: 1.1567 | Train Acc: 48.47%
+   Val Loss:   0.6145 | Val Acc (no TTA): 63.34%
+   Val Acc (TTA): 64.01% (+0.67%)
+   LR: 3.00e-04 | Time: 72.4s
+   ✅ Best model saved! (Val Acc: 64.01%)
+--------------------------------------------------------------------------------
+Epoch 3/50 [Train]: 100%|█████████████| 219/219 [00:55<00:00,  3.96it/s, loss=0.5284, acc=54.64%, lr=2.99e-04]
+Epoch 3/50 [Val]  : 100%|████████████████████| 47/47 [00:16<00:00,  2.88it/s, loss=0.8414, acc=59.41%, tta=ON]
+
+📊 Epoch 3/50 Summary:
+   Train Loss: 0.8105 | Train Acc: 54.64%
+   Val Loss:   0.5940 | Val Acc (no TTA): 59.95%
+   Val Acc (TTA): 59.41% (+-0.53%)
+   LR: 2.99e-04 | Time: 71.6s
+--------------------------------------------------------------------------------
+Epoch 4/50 [Train]: 100%|█████████████| 219/219 [00:53<00:00,  4.09it/s, loss=0.5034, acc=61.27%, lr=2.97e-04]
+Epoch 4/50 [Val]  : 100%|████████████████████| 47/47 [00:16<00:00,  2.80it/s, loss=0.6375, acc=71.06%, tta=ON]
+
+📊 Epoch 4/50 Summary:
+   Train Loss: 0.6527 | Train Acc: 61.27%
+   Val Loss:   0.4017 | Val Acc (no TTA): 70.53%
+   Val Acc (TTA): 71.06% (+0.53%)
+   LR: 2.97e-04 | Time: 70.4s
+   ✅ Best model saved! (Val Acc: 71.06%)
+--------------------------------------------------------------------------------
+Epoch 5/50 [Train]: 100%|█████████████| 219/219 [00:58<00:00,  3.74it/s, loss=0.3578, acc=65.95%, lr=2.95e-04]
+Epoch 5/50 [Val]  : 100%|████████████████████| 47/47 [00:17<00:00,  2.71it/s, loss=0.4020, acc=68.80%, tta=ON]
+
+📊 Epoch 5/50 Summary:
+   Train Loss: 0.4918 | Train Acc: 65.95%
+   Val Loss:   0.4369 | Val Acc (no TTA): 68.66%
+   Val Acc (TTA): 68.80% (+0.13%)
+   LR: 2.95e-04 | Time: 75.8s
+--------------------------------------------------------------------------------
+Epoch 6/50 [Train]: 100%|█████████████| 219/219 [00:58<00:00,  3.74it/s, loss=0.4393, acc=69.69%, lr=2.93e-04]
+Epoch 6/50 [Val]  : 100%|████████████████████| 47/47 [00:17<00:00,  2.69it/s, loss=0.3485, acc=72.06%, tta=ON]
+
+📊 Epoch 6/50 Summary:
+   Train Loss: 0.3993 | Train Acc: 69.69%
+   Val Loss:   0.3364 | Val Acc (no TTA): 72.19%
+   Val Acc (TTA): 72.06% (+-0.13%)
+   LR: 2.93e-04 | Time: 76.0s
+   ✅ Best model saved! (Val Acc: 72.06%)
+--------------------------------------------------------------------------------
+Epoch 7/50 [Train]: 100%|█████████████| 219/219 [00:58<00:00,  3.72it/s, loss=0.4130, acc=72.02%, lr=2.90e-04]
+Epoch 7/50 [Val]  : 100%|████████████████████| 47/47 [00:17<00:00,  2.75it/s, loss=0.4389, acc=76.25%, tta=ON]
+
+📊 Epoch 7/50 Summary:
+   Train Loss: 0.3675 | Train Acc: 72.02%
+   Val Loss:   0.3040 | Val Acc (no TTA): 76.25%
+   Val Acc (TTA): 76.25% (+0.00%)
+   LR: 2.90e-04 | Time: 76.0s
+   ✅ Best model saved! (Val Acc: 76.25%)
+--------------------------------------------------------------------------------
+Epoch 8/50 [Train]: 100%|█████████████| 219/219 [00:58<00:00,  3.76it/s, loss=0.3425, acc=73.96%, lr=2.86e-04]
+Epoch 8/50 [Val]  : 100%|████████████████████| 47/47 [00:18<00:00,  2.55it/s, loss=0.3882, acc=68.40%, tta=ON]
+
+📊 Epoch 8/50 Summary:
+   Train Loss: 0.3559 | Train Acc: 73.96%
+   Val Loss:   0.3780 | Val Acc (no TTA): 67.93%
+   Val Acc (TTA): 68.40% (+0.47%)
+   LR: 2.86e-04 | Time: 76.6s
+--------------------------------------------------------------------------------
+Epoch 9/50 [Train]: 100%|█████████████| 219/219 [00:55<00:00,  3.95it/s, loss=0.2193, acc=75.81%, lr=2.82e-04]
+Epoch 9/50 [Val]  : 100%|████████████████████| 47/47 [00:16<00:00,  2.85it/s, loss=0.4991, acc=78.04%, tta=ON]
+
+📊 Epoch 9/50 Summary:
+   Train Loss: 0.2936 | Train Acc: 75.81%
+   Val Loss:   0.2844 | Val Acc (no TTA): 77.18%
+   Val Acc (TTA): 78.04% (+0.86%)
+   LR: 2.82e-04 | Time: 72.0s
+   ✅ Best model saved! (Val Acc: 78.04%)
+--------------------------------------------------------------------------------
+Epoch 10/50 [Train]: 100%|████████████| 219/219 [00:59<00:00,  3.70it/s, loss=0.1794, acc=77.67%, lr=2.77e-04]
+Epoch 10/50 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.74it/s, loss=0.5301, acc=77.25%, tta=ON]
+
+📊 Epoch 10/50 Summary:
+   Train Loss: 0.2766 | Train Acc: 77.67%
+   Val Loss:   0.2572 | Val Acc (no TTA): 76.65%
+   Val Acc (TTA): 77.25% (+0.60%)
+   LR: 2.77e-04 | Time: 76.4s
+--------------------------------------------------------------------------------
+Epoch 11/50 [Train]: 100%|████████████| 219/219 [00:57<00:00,  3.81it/s, loss=0.1343, acc=78.44%, lr=2.71e-04]
+Epoch 11/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.81it/s, loss=0.5617, acc=75.12%, tta=ON]
+
+📊 Epoch 11/50 Summary:
+   Train Loss: 0.2471 | Train Acc: 78.44%
+   Val Loss:   0.2858 | Val Acc (no TTA): 74.05%
+   Val Acc (TTA): 75.12% (+1.06%)
+   LR: 2.71e-04 | Time: 74.2s
+--------------------------------------------------------------------------------
+Epoch 12/50 [Train]: 100%|████████████| 219/219 [00:55<00:00,  3.94it/s, loss=0.0892, acc=80.85%, lr=2.66e-04]
+Epoch 12/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.77it/s, loss=0.4311, acc=78.11%, tta=ON]
+
+📊 Epoch 12/50 Summary:
+   Train Loss: 0.2419 | Train Acc: 80.85%
+   Val Loss:   0.2574 | Val Acc (no TTA): 77.45%
+   Val Acc (TTA): 78.11% (+0.67%)
+   LR: 2.66e-04 | Time: 72.6s
+   ✅ Best model saved! (Val Acc: 78.11%)
+--------------------------------------------------------------------------------
+Epoch 13/50 [Train]: 100%|████████████| 219/219 [00:54<00:00,  4.05it/s, loss=0.1640, acc=80.91%, lr=2.59e-04]
+Epoch 13/50 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.64it/s, loss=0.3997, acc=76.71%, tta=ON]
+
+📊 Epoch 13/50 Summary:
+   Train Loss: 0.2286 | Train Acc: 80.91%
+   Val Loss:   0.2606 | Val Acc (no TTA): 76.25%
+   Val Acc (TTA): 76.71% (+0.47%)
+   LR: 2.59e-04 | Time: 71.9s
+--------------------------------------------------------------------------------
+Epoch 14/50 [Train]: 100%|████████████| 219/219 [00:56<00:00,  3.88it/s, loss=0.2632, acc=81.75%, lr=2.53e-04]
+Epoch 14/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.92it/s, loss=0.5027, acc=77.78%, tta=ON]
+
+📊 Epoch 14/50 Summary:
+   Train Loss: 0.1959 | Train Acc: 81.75%
+   Val Loss:   0.2323 | Val Acc (no TTA): 77.05%
+   Val Acc (TTA): 77.78% (+0.73%)
+   LR: 2.53e-04 | Time: 72.6s
+--------------------------------------------------------------------------------
+Epoch 15/50 [Train]: 100%|████████████| 219/219 [00:55<00:00,  3.95it/s, loss=0.1155, acc=82.99%, lr=2.46e-04]
+Epoch 15/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.80it/s, loss=0.5089, acc=75.98%, tta=ON]
+
+📊 Epoch 15/50 Summary:
+   Train Loss: 0.1870 | Train Acc: 82.99%
+   Val Loss:   0.2944 | Val Acc (no TTA): 75.32%
+   Val Acc (TTA): 75.98% (+0.67%)
+   LR: 2.46e-04 | Time: 72.2s
+--------------------------------------------------------------------------------
+Epoch 16/50 [Train]: 100%|████████████| 219/219 [00:55<00:00,  3.97it/s, loss=0.2067, acc=84.59%, lr=2.38e-04]
+Epoch 16/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.85it/s, loss=0.9172, acc=74.38%, tta=ON]
+
+📊 Epoch 16/50 Summary:
+   Train Loss: 0.1838 | Train Acc: 84.59%
+   Val Loss:   0.2464 | Val Acc (no TTA): 73.12%
+   Val Acc (TTA): 74.38% (+1.26%)
+   LR: 2.38e-04 | Time: 71.7s
+--------------------------------------------------------------------------------
+Epoch 17/50 [Train]: 100%|████████████| 219/219 [00:55<00:00,  3.92it/s, loss=0.0517, acc=84.73%, lr=2.31e-04]
+Epoch 17/50 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.74it/s, loss=0.8511, acc=74.58%, tta=ON]
+
+📊 Epoch 17/50 Summary:
+   Train Loss: 0.1621 | Train Acc: 84.73%
+   Val Loss:   0.2515 | Val Acc (no TTA): 74.85%
+   Val Acc (TTA): 74.58% (+-0.27%)
+   LR: 2.31e-04 | Time: 73.0s
+--------------------------------------------------------------------------------
+Epoch 18/50 [Train]: 100%|████████████| 219/219 [00:55<00:00,  3.95it/s, loss=0.0845, acc=85.13%, lr=2.23e-04]
+Epoch 18/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.83it/s, loss=1.1096, acc=77.98%, tta=ON]
+
+📊 Epoch 18/50 Summary:
+   Train Loss: 0.1571 | Train Acc: 85.13%
+   Val Loss:   0.2469 | Val Acc (no TTA): 77.84%
+   Val Acc (TTA): 77.98% (+0.13%)
+   LR: 2.23e-04 | Time: 72.0s
+--------------------------------------------------------------------------------
+Epoch 19/50 [Train]: 100%|████████████| 219/219 [00:52<00:00,  4.15it/s, loss=0.0967, acc=85.62%, lr=2.14e-04]
+Epoch 19/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.86it/s, loss=0.6527, acc=73.79%, tta=ON]
+
+📊 Epoch 19/50 Summary:
+   Train Loss: 0.1533 | Train Acc: 85.62%
+   Val Loss:   0.2564 | Val Acc (no TTA): 73.05%
+   Val Acc (TTA): 73.79% (+0.73%)
+   LR: 2.14e-04 | Time: 69.2s
+--------------------------------------------------------------------------------
+Epoch 20/50 [Train]: 100%|████████████| 219/219 [00:56<00:00,  3.87it/s, loss=0.0810, acc=86.37%, lr=2.06e-04]
+Epoch 20/50 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.63it/s, loss=0.9943, acc=75.58%, tta=ON]
+
+📊 Epoch 20/50 Summary:
+   Train Loss: 0.1466 | Train Acc: 86.37%
+   Val Loss:   0.2408 | Val Acc (no TTA): 74.18%
+   Val Acc (TTA): 75.58% (+1.40%)
+   LR: 2.06e-04 | Time: 74.5s
+--------------------------------------------------------------------------------
+Epoch 21/50 [Train]: 100%|████████████| 219/219 [00:56<00:00,  3.88it/s, loss=0.2384, acc=87.29%, lr=1.97e-04]
+Epoch 21/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.83it/s, loss=0.6965, acc=81.04%, tta=ON]
+
+📊 Epoch 21/50 Summary:
+   Train Loss: 0.1434 | Train Acc: 87.29%
+   Val Loss:   0.2240 | Val Acc (no TTA): 79.71%
+   Val Acc (TTA): 81.04% (+1.33%)
+   LR: 1.97e-04 | Time: 73.1s
+   ✅ Best model saved! (Val Acc: 81.04%)
+--------------------------------------------------------------------------------
+Epoch 22/50 [Train]: 100%|████████████| 219/219 [00:56<00:00,  3.86it/s, loss=0.1365, acc=87.79%, lr=1.88e-04]
+Epoch 22/50 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.75it/s, loss=0.9166, acc=82.44%, tta=ON]
+
+📊 Epoch 22/50 Summary:
+   Train Loss: 0.1300 | Train Acc: 87.79%
+   Val Loss:   0.2112 | Val Acc (no TTA): 81.64%
+   Val Acc (TTA): 82.44% (+0.80%)
+   LR: 1.88e-04 | Time: 73.9s
+   ✅ Best model saved! (Val Acc: 82.44%)
+--------------------------------------------------------------------------------
+Epoch 23/50 [Train]: 100%|████████████| 219/219 [00:50<00:00,  4.34it/s, loss=0.0515, acc=87.66%, lr=1.79e-04]
+Epoch 23/50 [Val]  : 100%|███████████████████| 47/47 [00:15<00:00,  3.10it/s, loss=0.8028, acc=78.04%, tta=ON]
+
+📊 Epoch 23/50 Summary:
+   Train Loss: 0.1208 | Train Acc: 87.66%
+   Val Loss:   0.2257 | Val Acc (no TTA): 76.98%
+   Val Acc (TTA): 78.04% (+1.06%)
+   LR: 1.79e-04 | Time: 65.7s
+--------------------------------------------------------------------------------
+Epoch 24/50 [Train]: 100%|████████████| 219/219 [00:50<00:00,  4.35it/s, loss=0.0461, acc=88.74%, lr=1.69e-04]
+Epoch 24/50 [Val]  : 100%|███████████████████| 47/47 [00:14<00:00,  3.18it/s, loss=0.9724, acc=81.90%, tta=ON]
+
+📊 Epoch 24/50 Summary:
+   Train Loss: 0.1136 | Train Acc: 88.74%
+   Val Loss:   0.2153 | Val Acc (no TTA): 81.17%
+   Val Acc (TTA): 81.90% (+0.73%)
+   LR: 1.69e-04 | Time: 65.1s
+--------------------------------------------------------------------------------
+Epoch 25/50 [Train]: 100%|████████████| 219/219 [00:49<00:00,  4.42it/s, loss=0.1048, acc=89.10%, lr=1.60e-04]
+Epoch 25/50 [Val]  : 100%|███████████████████| 47/47 [00:15<00:00,  3.11it/s, loss=1.0959, acc=73.45%, tta=ON]
+
+📊 Epoch 25/50 Summary:
+   Train Loss: 0.0984 | Train Acc: 89.10%
+   Val Loss:   0.2436 | Val Acc (no TTA): 73.59%
+   Val Acc (TTA): 73.45% (+-0.13%)
+   LR: 1.60e-04 | Time: 64.7s
+--------------------------------------------------------------------------------
+Epoch 26/50 [Train]: 100%|████████████| 219/219 [00:54<00:00,  4.01it/s, loss=0.1206, acc=89.54%, lr=1.50e-04]
+Epoch 26/50 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.66it/s, loss=1.3191, acc=76.91%, tta=ON]
+
+📊 Epoch 26/50 Summary:
+   Train Loss: 0.0983 | Train Acc: 89.54%
+   Val Loss:   0.2373 | Val Acc (no TTA): 76.11%
+   Val Acc (TTA): 76.91% (+0.80%)
+   LR: 1.50e-04 | Time: 72.3s
+--------------------------------------------------------------------------------
+Epoch 27/50 [Train]: 100%|████████████| 219/219 [00:56<00:00,  3.88it/s, loss=0.0487, acc=90.07%, lr=1.41e-04]
+Epoch 27/50 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.63it/s, loss=1.0675, acc=79.11%, tta=ON]
+
+📊 Epoch 27/50 Summary:
+   Train Loss: 0.0970 | Train Acc: 90.07%
+   Val Loss:   0.2220 | Val Acc (no TTA): 78.24%
+   Val Acc (TTA): 79.11% (+0.86%)
+   LR: 1.41e-04 | Time: 74.4s
+--------------------------------------------------------------------------------
+Epoch 28/50 [Train]: 100%|████████████| 219/219 [00:57<00:00,  3.83it/s, loss=0.0432, acc=89.90%, lr=1.32e-04]
+Epoch 28/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.82it/s, loss=0.7626, acc=75.72%, tta=ON]
+
+📊 Epoch 28/50 Summary:
+   Train Loss: 0.0953 | Train Acc: 89.90%
+   Val Loss:   0.2412 | Val Acc (no TTA): 75.05%
+   Val Acc (TTA): 75.72% (+0.67%)
+   LR: 1.32e-04 | Time: 73.8s
+--------------------------------------------------------------------------------
+Epoch 29/50 [Train]: 100%|████████████| 219/219 [00:57<00:00,  3.81it/s, loss=0.0578, acc=90.58%, lr=1.22e-04]
+Epoch 29/50 [Val]  : 100%|███████████████████| 47/47 [00:17<00:00,  2.76it/s, loss=0.9959, acc=78.98%, tta=ON]
+
+📊 Epoch 29/50 Summary:
+   Train Loss: 0.0954 | Train Acc: 90.58%
+   Val Loss:   0.2279 | Val Acc (no TTA): 77.05%
+   Val Acc (TTA): 78.98% (+1.93%)
+   LR: 1.22e-04 | Time: 74.5s
+--------------------------------------------------------------------------------
+Epoch 30/50 [Train]: 100%|████████████| 219/219 [00:57<00:00,  3.83it/s, loss=0.0357, acc=90.41%, lr=1.13e-04]
+Epoch 30/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.82it/s, loss=1.1464, acc=78.04%, tta=ON]
+
+📊 Epoch 30/50 Summary:
+   Train Loss: 0.0882 | Train Acc: 90.41%
+   Val Loss:   0.2311 | Val Acc (no TTA): 77.58%
+   Val Acc (TTA): 78.04% (+0.47%)
+   LR: 1.13e-04 | Time: 73.9s
+--------------------------------------------------------------------------------
+Epoch 31/50 [Train]: 100%|████████████| 219/219 [00:50<00:00,  4.36it/s, loss=0.0326, acc=91.24%, lr=1.04e-04]
+Epoch 31/50 [Val]  : 100%|███████████████████| 47/47 [00:15<00:00,  3.05it/s, loss=1.0575, acc=77.25%, tta=ON]
+
+📊 Epoch 31/50 Summary:
+   Train Loss: 0.0993 | Train Acc: 91.24%
+   Val Loss:   0.2360 | Val Acc (no TTA): 77.05%
+   Val Acc (TTA): 77.25% (+0.20%)
+   LR: 1.04e-04 | Time: 65.7s
+--------------------------------------------------------------------------------
+Epoch 32/50 [Train]: 100%|████████████| 219/219 [00:49<00:00,  4.42it/s, loss=0.1414, acc=91.54%, lr=9.55e-05]
+Epoch 32/50 [Val]  : 100%|███████████████████| 47/47 [00:15<00:00,  3.10it/s, loss=1.1133, acc=78.18%, tta=ON]
+
+📊 Epoch 32/50 Summary:
+   Train Loss: 0.0767 | Train Acc: 91.54%
+   Val Loss:   0.2318 | Val Acc (no TTA): 76.91%
+   Val Acc (TTA): 78.18% (+1.26%)
+   LR: 9.55e-05 | Time: 64.8s
+--------------------------------------------------------------------------------
+Epoch 33/50 [Train]: 100%|████████████| 219/219 [00:50<00:00,  4.31it/s, loss=0.0689, acc=92.17%, lr=8.68e-05]
+Epoch 33/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.91it/s, loss=1.0961, acc=81.17%, tta=ON]
+
+📊 Epoch 33/50 Summary:
+   Train Loss: 0.0759 | Train Acc: 92.17%
+   Val Loss:   0.2125 | Val Acc (no TTA): 80.64%
+   Val Acc (TTA): 81.17% (+0.53%)
+   LR: 8.68e-05 | Time: 67.0s
+--------------------------------------------------------------------------------
+Epoch 34/50 [Train]: 100%|████████████| 219/219 [00:50<00:00,  4.30it/s, loss=0.0318, acc=91.94%, lr=7.85e-05]
+Epoch 34/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.82it/s, loss=1.2865, acc=79.97%, tta=ON]
+
+📊 Epoch 34/50 Summary:
+   Train Loss: 0.0688 | Train Acc: 91.94%
+   Val Loss:   0.2239 | Val Acc (no TTA): 79.77%
+   Val Acc (TTA): 79.97% (+0.20%)
+   LR: 7.85e-05 | Time: 67.6s
+--------------------------------------------------------------------------------
+Epoch 35/50 [Train]: 100%|████████████| 219/219 [00:59<00:00,  3.69it/s, loss=0.0200, acc=92.34%, lr=7.04e-05]
+Epoch 35/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.78it/s, loss=1.0546, acc=80.97%, tta=ON]
+
+📊 Epoch 35/50 Summary:
+   Train Loss: 0.0789 | Train Acc: 92.34%
+   Val Loss:   0.2089 | Val Acc (no TTA): 81.30%
+   Val Acc (TTA): 80.97% (+-0.33%)
+   LR: 7.04e-05 | Time: 76.2s
+--------------------------------------------------------------------------------
+Epoch 36/50 [Train]: 100%|████████████| 219/219 [00:55<00:00,  3.93it/s, loss=0.0130, acc=93.16%, lr=6.26e-05]
+Epoch 36/50 [Val]  : 100%|███████████████████| 47/47 [00:16<00:00,  2.83it/s, loss=1.0874, acc=79.51%, tta=ON]
+
+📊 Epoch 36/50 Summary:
+   Train Loss: 0.0558 | Train Acc: 93.16%
+   Val Loss:   0.2267 | Val Acc (no TTA): 79.24%
+   Val Acc (TTA): 79.51% (+0.27%)
+   LR: 6.26e-05 | Time: 72.3s
+--------------------------------------------------------------------------------
+Epoch 37/50 [Train]: 100%|████████████| 219/219 [00:55<00:00,  3.92it/s, loss=0.0978, acc=92.85%, lr=5.52e-05]
+Epoch 37/50 [Val]  : 100%|███████████████████| 47/47 [00:15<00:00,  3.10it/s, loss=1.1258, acc=82.90%, tta=ON]
+
+📊 Epoch 37/50 Summary:
+   Train Loss: 0.0599 | Train Acc: 92.85%
+   Val Loss:   0.2113 | Val Acc (no TTA): 81.70%
+   Val Acc (TTA): 82.90% (+1.20%)
+   LR: 5.52e-05 | Time: 71.0s
+   ✅ Best model saved! (Val Acc: 82.90%)
+--------------------------------------------------------------------------------
+Epoch 38/50 [Train]: 100%|████████████| 219/219 [00:48<00:00,  4.48it/s, loss=0.0629, acc=93.28%, lr=4.82e-05]
+Epoch 38/50 [Val]  : 100%|███████████████████| 47/47 [00:15<00:00,  3.11it/s, loss=1.2202, acc=81.24%, tta=ON]
+
+📊 Epoch 38/50 Summary:
+   Train Loss: 0.0648 | Train Acc: 93.28%
+   Val Loss:   0.2157 | Val Acc (no TTA): 81.70%
+   Val Acc (TTA): 81.24% (+-0.47%)
+   LR: 4.82e-05 | Time: 64.0s
+--------------------------------------------------------------------------------
+Epoch 39/50 [Train]: 100%|████████████| 219/219 [00:48<00:00,  4.55it/s, loss=0.0134, acc=93.41%, lr=4.15e-05]
+Epoch 39/50 [Val]  : 100%|███████████████████| 47/47 [00:14<00:00,  3.16it/s, loss=1.2837, acc=82.17%, tta=ON]
+
+📊 Epoch 39/50 Summary:
+   Train Loss: 0.0666 | Train Acc: 93.41%
+   Val Loss:   0.2192 | Val Acc (no TTA): 80.97%
+   Val Acc (TTA): 82.17% (+1.20%)
+   LR: 4.15e-05 | Time: 63.0s
+--------------------------------------------------------------------------------
+Epoch 40/50 [Train]: 100%|████████████| 219/219 [00:49<00:00,  4.44it/s, loss=0.0727, acc=93.59%, lr=3.53e-05]
+Epoch 40/50 [Val]  : 100%|███████████████████| 47/47 [00:14<00:00,  3.21it/s, loss=1.2985, acc=81.70%, tta=ON]
+
+📊 Epoch 40/50 Summary:
+   Train Loss: 0.0635 | Train Acc: 93.59%
+   Val Loss:   0.2242 | Val Acc (no TTA): 81.10%
+   Val Acc (TTA): 81.70% (+0.60%)
+   LR: 3.53e-05 | Time: 64.0s
+--------------------------------------------------------------------------------
+Epoch 41/50 [Train]: 100%|████████████| 219/219 [00:49<00:00,  4.44it/s, loss=0.0475, acc=93.34%, lr=2.96e-05]
+Epoch 41/50 [Val]  : 100%|███████████████████| 47/47 [00:14<00:00,  3.15it/s, loss=1.2973, acc=82.44%, tta=ON]
+
+📊 Epoch 41/50 Summary:
+   Train Loss: 0.0599 | Train Acc: 93.34%
+   Val Loss:   0.2267 | Val Acc (no TTA): 81.50%
+   Val Acc (TTA): 82.44% (+0.93%)
+   LR: 2.96e-05 | Time: 64.2s
+--------------------------------------------------------------------------------
+Epoch 42/50 [Train]: 100%|████████████| 219/219 [00:49<00:00,  4.42it/s, loss=0.0621, acc=93.04%, lr=2.43e-05]
+Epoch 42/50 [Val]  : 100%|███████████████████| 47/47 [00:15<00:00,  3.12it/s, loss=1.2234, acc=82.90%, tta=ON]
+
+📊 Epoch 42/50 Summary:
+   Train Loss: 0.0535 | Train Acc: 93.04%
+   Val Loss:   0.2161 | Val Acc (no TTA): 81.90%
+   Val Acc (TTA): 82.90% (+1.00%)
+   LR: 2.43e-05 | Time: 64.6s
+--------------------------------------------------------------------------------
+Epoch 43/50 [Train]: 100%|████████████| 219/219 [00:48<00:00,  4.51it/s, loss=0.0378, acc=93.65%, lr=1.95e-05]
+Epoch 43/50 [Val]  : 100%|███████████████████| 47/47 [00:15<00:00,  3.13it/s, loss=1.2754, acc=82.70%, tta=ON]
+
+📊 Epoch 43/50 Summary:
+   Train Loss: 0.0541 | Train Acc: 93.65%
+   Val Loss:   0.2207 | Val Acc (no TTA): 81.10%
+   Val Acc (TTA): 82.70% (+1.60%)
+   LR: 1.95e-05 | Time: 63.6s
+--------------------------------------------------------------------------------
+Epoch 44/50 [Train]: 100%|████████████| 219/219 [00:48<00:00,  4.56it/s, loss=0.0059, acc=93.79%, lr=1.52e-05]
+Epoch 44/50 [Val]  : 100%|███████████████████| 47/47 [00:14<00:00,  3.33it/s, loss=1.3134, acc=82.50%, tta=ON]
+
+📊 Epoch 44/50 Summary:
+   Train Loss: 0.0525 | Train Acc: 93.79%
+   Val Loss:   0.2285 | Val Acc (no TTA): 82.04%
+   Val Acc (TTA): 82.50% (+0.47%)
+   LR: 1.52e-05 | Time: 62.2s
+--------------------------------------------------------------------------------
+Epoch 45/50 [Train]: 100%|████████████| 219/219 [00:47<00:00,  4.58it/s, loss=0.0160, acc=93.38%, lr=1.15e-05]
+Epoch 45/50 [Val]  : 100%|███████████████████| 47/47 [00:15<00:00,  3.02it/s, loss=1.1835, acc=81.37%, tta=ON]
+
+📊 Epoch 45/50 Summary:
+   Train Loss: 0.0551 | Train Acc: 93.38%
+   Val Loss:   0.2246 | Val Acc (no TTA): 80.64%
+   Val Acc (TTA): 81.37% (+0.73%)
+   LR: 1.15e-05 | Time: 63.5s
+--------------------------------------------------------------------------------
+Epoch 46/50 [Train]: 100%|████████████| 219/219 [00:50<00:00,  4.33it/s, loss=0.0596, acc=93.81%, lr=8.32e-06]
+Epoch 46/50 [Val]  : 100%|███████████████████| 47/47 [00:14<00:00,  3.33it/s, loss=1.2087, acc=82.90%, tta=ON]
+
+📊 Epoch 46/50 Summary:
+   Train Loss: 0.0522 | Train Acc: 93.81%
+   Val Loss:   0.2181 | Val Acc (no TTA): 82.24%
+   Val Acc (TTA): 82.90% (+0.67%)
+   LR: 8.32e-06 | Time: 64.7s
+--------------------------------------------------------------------------------
+Epoch 47/50 [Train]: 100%|████████████| 219/219 [00:45<00:00,  4.79it/s, loss=0.0574, acc=93.99%, lr=5.70e-06]
+Epoch 47/50 [Val]  : 100%|███████████████████| 47/47 [00:14<00:00,  3.30it/s, loss=1.2448, acc=82.24%, tta=ON]
+
+📊 Epoch 47/50 Summary:
+   Train Loss: 0.0466 | Train Acc: 93.99%
+   Val Loss:   0.2150 | Val Acc (no TTA): 81.50%
+   Val Acc (TTA): 82.24% (+0.73%)
+   LR: 5.70e-06 | Time: 59.9s
+--------------------------------------------------------------------------------
+Epoch 48/50 [Train]: 100%|████████████| 219/219 [00:45<00:00,  4.76it/s, loss=0.0265, acc=93.75%, lr=3.65e-06]
+Epoch 48/50 [Val]  : 100%|███████████████████| 47/47 [00:14<00:00,  3.29it/s, loss=1.2876, acc=82.57%, tta=ON]
+
+📊 Epoch 48/50 Summary:
+   Train Loss: 0.0550 | Train Acc: 93.75%
+   Val Loss:   0.2178 | Val Acc (no TTA): 82.30%
+   Val Acc (TTA): 82.57% (+0.27%)
+   LR: 3.65e-06 | Time: 60.3s
+--------------------------------------------------------------------------------
+Epoch 49/50 [Train]: 100%|████████████| 219/219 [00:45<00:00,  4.79it/s, loss=0.1123, acc=94.06%, lr=2.18e-06]
+Epoch 49/50 [Val]  : 100%|███████████████████| 47/47 [00:14<00:00,  3.33it/s, loss=1.2576, acc=82.63%, tta=ON]
+
+📊 Epoch 49/50 Summary:
+   Train Loss: 0.0471 | Train Acc: 94.06%
+   Val Loss:   0.2225 | Val Acc (no TTA): 82.10%
+   Val Acc (TTA): 82.63% (+0.53%)
+   LR: 2.18e-06 | Time: 59.8s
+--------------------------------------------------------------------------------
+Epoch 50/50 [Train]: 100%|████████████| 219/219 [00:48<00:00,  4.51it/s, loss=0.0165, acc=94.35%, lr=1.30e-06]
+Epoch 50/50 [Val]  : 100%|███████████████████| 47/47 [00:15<00:00,  3.01it/s, loss=1.2660, acc=81.84%, tta=ON]
+
+📊 Epoch 50/50 Summary:
+   Train Loss: 0.0525 | Train Acc: 94.35%
+   Val Loss:   0.2252 | Val Acc (no TTA): 80.97%
+   Val Acc (TTA): 81.84% (+0.86%)
+   LR: 1.30e-06 | Time: 64.2s
+--------------------------------------------------------------------------------
+
+================================================================================
+✅ TRAINING COMPLETE!
+================================================================================
+   Best Val Accuracy: 82.90%
+   Model saved: models\best_model_focal.pth
+📊 Training curves saved to outputs/training_curves_focal.png
+
+✅ Advanced training complete!
+
+(melanoma-detection-1) D:\Study\Personal_project\Final-year-research>
